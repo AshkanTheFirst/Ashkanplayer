@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "AshkanplayerCore",
     platforms: [
-        .iOS(.v18),
+        .iOS("18.0"),
         .macOS(.v14)
     ],
     products: [
