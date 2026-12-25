@@ -1,0 +1,25 @@
+# Xcode & build outputs
+build/
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+*.ipa
+*.xcarchive/
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# macOS / Windows metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# User-specific Xcode state
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.xcuserstate
