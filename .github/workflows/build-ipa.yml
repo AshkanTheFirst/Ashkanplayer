@@ -1,0 +1,66 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 16 if available
+        run: |
+          if [ -d "/Applications/Xcode_16.4.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_16.4.app
+          elif [ -d "/Applications/Xcode_16.2.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_16.2.app
+          fi
+          xcodebuild -version
+          swift --version
+
+      - name: Run SwiftPM unit tests
+        run: swift test --package-path Packages/AshkanplayerCore
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned Release app for iOS
+        run: |
+          xcodebuild \
+            -project Ashkanplayer.xcodeproj \
+            -scheme Ashkanplayer \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/DD \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            build
+
+      - name: Package Ashkanplayer-unsigned.ipa
+        run: |
+          rm -rf build/Payload build/Ashkanplayer-unsigned.ipa
+          mkdir -p build/Payload
+          cp -R build/DD/Build/Products/Release-iphoneos/Ashkanplayer.app build/Payload/
+          cd build
+          zip -qry Ashkanplayer-unsigned.ipa Payload
+          ls -lh Ashkanplayer-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ashkanplayer-unsigned-ipa
+          path: build/Ashkanplayer-unsigned.ipa
+          retention-days: 30

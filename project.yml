@@ -1,0 +1,68 @@
+name: Ashkanplayer
+options:
+  bundleIdPrefix: com.ashkan
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    ENABLE_CARPLAY: "NO"
+    ENABLE_LIVE_ACTIVITY: "NO"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: "NO"
+
+packages:
+  AshkanplayerCore:
+    path: Packages/AshkanplayerCore
+  MPVKit:
+    url: https://github.com/mpvkit/MPVKit.git
+    from: "1.1.0"
+
+targets:
+  Ashkanplayer:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: App/AshkanplayerApp
+        excludes:
+          - Info.plist
+          - Ashkanplayer.entitlements
+    info:
+      path: App/AshkanplayerApp/Info.plist
+    entitlements:
+      path: App/AshkanplayerApp/Ashkanplayer.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ashkan.ashkanplayer
+        PRODUCT_NAME: Ashkanplayer
+        INFOPLIST_FILE: App/AshkanplayerApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/AshkanplayerApp/Ashkanplayer.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        GENERATE_INFOPLIST_FILE: "NO"
+    dependencies:
+      - package: AshkanplayerCore
+        product: AshkanplayerCore
+      - package: AshkanplayerCore
+        product: PluginEngine
+      - package: AshkanplayerCore
+        product: AudioEngine
+      - package: AshkanplayerCore
+        product: SpotifyImporter
+      - package: MPVKit
+        product: MPVKit
+
+schemes:
+  Ashkanplayer:
+    build:
+      targets:
+        Ashkanplayer: all
+    run:
+      config: Debug
+    archive:
+      config: Release
