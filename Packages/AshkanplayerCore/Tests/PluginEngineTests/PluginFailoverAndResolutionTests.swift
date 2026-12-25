@@ -93,9 +93,9 @@ final class PluginFailoverAndResolutionTests: XCTestCase {
                 }
                 """
             } else if url.host == "archive.org" {
-                json = """{"response":{"docs":[]}}"""
+                json = #"{"response":{"docs":[]}}"#
             } else {
-                json = """{"audioStreams":[{"url":"https://cdn.example/a.opus","codec":"opus","bitrate":160000}]}"""
+                json = #"{"audioStreams":[{"url":"https://cdn.example/a.opus","codec":"opus","bitrate":160000}]}"#
             }
             let resp = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil)!
             return (resp, Data(json.utf8))
@@ -122,7 +122,7 @@ final class PluginFailoverAndResolutionTests: XCTestCase {
             let url = request.url!
             let json: String
             if url.host == "api.jamendo.com" {
-                json = """{"results":[]}"""
+                json = #"{"results":[]}"#
             } else if url.host == "archive.org" && url.path.contains("advancedsearch") {
                 json = """
                 {

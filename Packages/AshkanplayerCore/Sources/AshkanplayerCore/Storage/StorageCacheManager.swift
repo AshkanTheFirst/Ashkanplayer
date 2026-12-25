@@ -154,7 +154,7 @@ public final class StorageCacheManager: @unchecked Sendable {
         guard maxCacheBytes > 0 else { return }
         let protectedPaths = Set(activeProtectedURLs.map { $0.standardizedFileURL.path })
 
-        try lock.withLock {
+        lock.withLock {
             var entries: [(url: URL, size: Int64, modified: Date)] = []
             var totalSize: Int64 = 0
 
