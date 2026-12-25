@@ -120,7 +120,7 @@ struct HomeView: View {
     private func quickTile(title: String, icon: String, tint: Color) -> some View {
         HStack(spacing: 10) {
             ZStack {
-                tint.gradient
+                Rectangle().fill(tint.gradient)
                 Image(systemName: icon)
                     .font(.subheadline.bold())
                     .foregroundStyle(.white)
